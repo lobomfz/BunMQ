@@ -1,0 +1,56 @@
+{
+  "name": "@lobomfz/bunmq",
+  "version": "0.1.0",
+  "description": "SQLite-backed job queue for Bun",
+  "keywords": [
+    "background-jobs",
+    "bun",
+    "job",
+    "queue",
+    "sqlite",
+    "task-queue",
+    "worker"
+  ],
+  "homepage": "https://github.com/lobomfz/bunmq#readme",
+  "bugs": {
+    "url": "https://github.com/lobomfz/bunmq/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lobomfz/bunmq.git"
+  },
+  "author": "lobomfz",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "test": "bun test",
+    "oxlint": "oxlint src scripts tests",
+    "check": "concurrently 'bun tsgo' 'bun oxlint' 'bun test'"
+  },
+  "dependencies": {
+    "croner": "^9.1.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@typescript/native-preview": "^7.0.0-dev.20251218.1",
+    "concurrently": "^9.2.1",
+    "oxfmt": "^0.18.0",
+    "oxlint": "^1.33.0",
+    "typescript": "^5"
+  }
+}
